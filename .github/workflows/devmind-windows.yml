@@ -1,0 +1,55 @@
+name: devmind-windows
+
+on:
+  push:
+    branches: [devmind-build]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_INCREMENTAL: "0"
+  AWS_LC_SYS_PREBUILT_NASM: "1"
+  OPENCODE_RUNE_VERSION: "1.0.0"
+  OPENCODE_RUNE_BUILD_CHANNEL: stable
+  OPENCODE_RUNE_WINDOW_TITLE: DevMind
+  OPENCODE_RUNE_BUNDLE_ID: ai.devmind.desktop
+  OPENCODE_RUNE_URL_SCHEME: devmind
+
+concurrency:
+  group: devmind-windows
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 350
+    steps:
+      - run: git config --global core.longpaths true
+
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        working-directory: packages/desktop
+        shell: bash
+        run: rustup toolchain install
+
+      - name: Set version
+        working-directory: packages/desktop
+        shell: bash
+        run: apps/desktop/scripts/set-crate-version.sh "$PWD" "$OPENCODE_RUNE_VERSION"
+
+      - name: Build DevMind
+        working-directory: packages/desktop
+        shell: pwsh
+        run: |
+          apps/installer/scripts/package.ps1 -Out "$env:RUNNER_TEMP/out" -Arch x64 -Profile release-thin -NoPgo -StageOnly
+          Copy-Item ../../.github/devmind/* "$env:RUNNER_TEMP/out/stage/"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DevMind-windows
+          path: ${{ runner.temp }}/out/stage
+          if-no-files-found: error
+          retention-days: 14

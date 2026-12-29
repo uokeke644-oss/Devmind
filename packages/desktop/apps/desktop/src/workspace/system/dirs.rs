@@ -34,9 +34,9 @@ use rune::dirs::AppDirs;
 use crate::App;
 
 #[cfg(not(target_arch = "wasm32"))]
-const APP_ID: &str = "rune-opencode";
+const APP_ID: &str = "devmind";
 #[cfg(not(target_arch = "wasm32"))]
-const DEBUG_APP_ID: &str = "rune-opencode.debug";
+const DEBUG_APP_ID: &str = "devmind.debug";
 
 /// The app's folders, for code that removes them (`install`).
 #[cfg(not(target_arch = "wasm32"))]

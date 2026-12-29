@@ -262,7 +262,8 @@ fn eval_host_gate(decision: Decision) -> HostGate {
     if !decision.allowed() || decision == Decision::OptedIn {
         return HostGate::Policy(decision);
     }
-    if config::env_autoupdate_disabled() {
+    // DevMind: never update from the OpenCode feed, which would replace this build.
+    if true || config::env_autoupdate_disabled() {
         return HostGate::EnvDisabled;
     }
     if config::is_nix_install() {
