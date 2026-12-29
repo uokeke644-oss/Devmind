@@ -500,7 +500,7 @@
   "rune.sendFailed.reason.couldNotSave": "Couldn't save message",
   "rune.sendFailed.reason.noAnswerInTime": "server didn't answer in time",
   "rune.sendFailed.reason.noReceipt": "no delivery receipt",
-  "rune.sendFailed.reason.notDevMind": "the answer didn't come from DevMind",
+  "rune.sendFailed.reason.notOpenCode": "the answer didn't come from DevMind",
   "rune.sendFailed.reason.permissionDenied": "permission denied",
   "rune.sendFailed.reason.readyToEdit": "Ready to edit",
   "rune.sendFailed.reason.rejected": "DevMind rejected this message",
